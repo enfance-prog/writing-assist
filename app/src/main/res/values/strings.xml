@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">enfance Writing Assist</string>
+    <string name="model_download_title">LLMモデルのセットアップ</string>
+    <string name="model_download_description">初回は推奨の E2B（CPU）をダウンロードして設定してください。高精度が必要な場合は追加オプションから E4B を選べます。</string>
+    <string name="model_download_button">ダウンロードして設定</string>
+    <string name="model_loading_engine">モデルを読み込み中…</string>
+    <string name="model_settings">モデル設定</string>
+    <string name="model_active">使用中: %1$s (CPU)</string>
+    <string name="model_active_with_backend">使用中: %1$s (%2$s)</string>
+    <string name="model_backend">推論バックエンド</string>
+    <string name="backend_cpu">CPU（推奨・安定）</string>
+    <string name="backend_gpu">GPU（高速・対応端末のみ）</string>
+    <string name="model_section_recommended">推奨（初期設定）</string>
+    <string name="model_section_optional">追加オプション</string>
+    <string name="model_section_downloaded">ダウンロード済み</string>
+    <string name="model_select_button">このモデルを使用</string>
+    <string name="model_selected">使用中</string>
+    <string name="model_custom_hint">ADB等で files/models/ に配置した .litertlm も一覧に表示されます</string>
+    <string name="input_label">編集するテキスト</string>
+    <string name="input_hint">日本語・英語の混在文を入力、または他アプリから選択して送信</string>
+    <string name="output_label">リライト結果</string>
+    <string name="presets_label">プリセット</string>
+    <string name="custom_prompt_label">カスタムプロンプト</string>
+    <string name="custom_prompt_hint">例：関西弁にして</string>
+    <string name="run_ai">AIでリライト</string>
+    <string name="copy_result">コピー</string>
+    <string name="share_result">共有</string>
+    <string name="apply_result">選択テキストを置換</string>
+    <string name="cancel">キャンセル</string>
+    <string name="copied">クリップボードにコピーしました</string>
+    <string name="engine_preparing">モデル準備中…リライトは準備完了後に利用できます</string>
+    <string name="preset_suggestions_body">箇条書き・メール・議事録・SNS投稿など用途別に最適化済みです。細かい要望はカスタムプロンプトをご利用ください。</string>
+</resources>
