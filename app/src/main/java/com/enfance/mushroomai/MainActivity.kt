@@ -8,7 +8,11 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -61,6 +65,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         viewModel.handleIntent(intent)
 
         setContent {
@@ -84,6 +89,7 @@ class MainActivity : ComponentActivity() {
         if (viewModel.launchMode == LaunchMode.ProcessText && viewModel.canReturnProcessedText) {
             val resultIntent = Intent().apply {
                 putExtra(Intent.EXTRA_PROCESS_TEXT, resultText)
+                clipData = ClipData.newPlainText("rewrite", resultText)
             }
             setResult(Activity.RESULT_OK, resultIntent)
         }
@@ -110,12 +116,14 @@ fun RewriteApp(
     EnfanceScreenBackground {
         Scaffold(
             containerColor = EnfanceColors.Secondary50.copy(alpha = 0f),
+            contentWindowInsets = WindowInsets.safeDrawing,
             topBar = {
                 if (modelState is ModelUiState.Ready || modelState is ModelUiState.LoadingEngine) {
                     EnfanceHeader(
                         title = stringResource(R.string.app_name),
                         actionLabel = stringResource(R.string.model_settings),
                         onAction = viewModel::toggleModelSettings,
+                        applyTopWindowInsets = true,
                     )
                 }
             },
@@ -405,6 +413,7 @@ fun RewriteScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
+            .imePadding()
             .verticalScroll(scrollState)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -414,6 +423,7 @@ fun RewriteScreen(
                 title = stringResource(R.string.app_name),
                 actionLabel = stringResource(R.string.model_settings),
                 onAction = viewModel::toggleModelSettings,
+                applyTopWindowInsets = true,
             )
         }
 

@@ -10,6 +10,7 @@ import com.enfance.mushroomai.ai.PresetDefinitions
 import com.enfance.mushroomai.model.InferenceBackendPreference
 import com.enfance.mushroomai.model.ModelDownloader
 import com.enfance.mushroomai.model.ModelEntry
+import com.enfance.mushroomai.util.IntentTextReader
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -122,17 +123,11 @@ class RewriteViewModel(application: Application) : AndroidViewModel(application)
         canReturnProcessedText = launchMode == LaunchMode.ProcessText &&
             !intent.getBooleanExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, false)
 
-        val incoming = when (intent.action) {
-            Intent.ACTION_PROCESS_TEXT ->
-                intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString().orEmpty()
-            Intent.ACTION_SEND ->
-                intent.getStringExtra(Intent.EXTRA_TEXT).orEmpty()
-            else -> ""
-        }
+        val incoming = IntentTextReader.read(intent)
 
         if (incoming.isNotBlank()) {
             _inputText.value = incoming
-            _outputText.value = incoming
+            _outputText.value = ""
         }
     }
 

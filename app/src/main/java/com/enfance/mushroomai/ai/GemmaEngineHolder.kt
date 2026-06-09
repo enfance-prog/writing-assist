@@ -149,17 +149,23 @@ class GemmaEngineHolder(
     }
 
     companion object {
-        fun buildRewritePrompt(instruction: String, inputText: String): String =
-            """
-            $instruction
+        fun buildRewritePrompt(instruction: String, inputText: String): String {
+            val body = inputText.trimEnd()
+            return """
+                $instruction
 
-            入力テキスト:
-            $inputText
+                以下の <input> タグ内のテキスト全体を編集してください。複数行・段落がある場合はすべて対象です。
 
-            共通ルール:
-            - 翻訳・言語変換の指示がない限り、入力の言語・表記（ひらがな・カタカナ・漢字・英語の混在）を維持する
-            - 英語出力の場合は、ネイティブの米国英語として自然な表現にする（教科書英語は避ける）
-            - 編集後のテキストのみを出力する（説明・前置き・メタコメントは不要）
-            """.trimIndent()
+                <input>
+                $body
+                </input>
+
+                共通ルール:
+                - 翻訳・言語変換の指示がない限り、入力の言語・表記（ひらがな・カタカナ・漢字・英語の混在）を維持する
+                - 改行や段落の区切りは、入力の構造に合わせて維持する
+                - 英語出力の場合は、ネイティブの米国英語として自然な表現にする（教科書英語は避ける）
+                - 編集後のテキストのみを出力する（説明・前置き・メタコメント・<input>タグは不要）
+                """.trimIndent()
+        }
     }
 }
